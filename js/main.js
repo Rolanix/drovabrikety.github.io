@@ -357,6 +357,17 @@
     }
   });
 
+  // FAQ Accordion
+  document.querySelectorAll('.faq-item__btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const panel = item.querySelector('.faq-item__panel');
+      const isOpen = item.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      panel.hidden = !isOpen;
+    });
+  });
+
   // Map tabs (Architectural route scheme vs live Yandex Map)
   const mapSchemePanel = document.getElementById('mapSchemePanel');
   const mapYandexPanel = document.getElementById('mapYandexPanel');

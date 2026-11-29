@@ -1441,6 +1441,78 @@ input {
   line-height: 1.55;
 }
 
+/* FAQ Accordion */
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.faq-item {
+  background: var(--bg-white);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: border-color var(--transition);
+}
+
+.faq-item.is-open {
+  border-color: rgba(212, 116, 39, 0.45);
+}
+
+.faq-item__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 22px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.faq-item__icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg-stone);
+  color: var(--amber);
+  font-size: 1.15rem;
+  font-weight: 700;
+  transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.faq-item.is-open .faq-item__icon {
+  transform: rotate(45deg);
+  background: var(--amber);
+  color: #fff;
+}
+
+.faq-item__panel {
+  padding: 0 22px 20px;
+}
+
+.faq-item__panel[hidden] {
+  display: none;
+}
+
+.faq-item__panel p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-dark-muted);
+  line-height: 1.58;
+}
+
 /* Contacts & Map */
 .contacts-grid {
   display: grid;
@@ -1920,7 +1992,8 @@ input {
   .trust-strip__grid,
   .catalog-grid,
   .delivery-tabs,
-  .reviews-grid {
+  .reviews-grid,
+  .faq-list {
     grid-template-columns: 1fr;
   }
   .gallery-grid {
