@@ -8,7 +8,11 @@
   <meta property="og:title" content="Дрова&amp;Брикеты — Сухие дрова в сетках и брикеты RUF | Скотное, Шоссейная 9" />
   <meta property="og:description" content="Сухие берёзовые дрова камерной сушки (влажность до 20%) и брикеты RUF от 1 штуки. Склад у трассы Сортавала: ежедневно 9:00–20:00. Тел. +7 (921) 909-79-89." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://static.tildacdn.com/tild3463-3163-4637-b333-353634373138/photo.jpeg" />
+  <!-- При переносе на основной домен поменять og:image / og:url на https://drovabrikety.ru/... и раскомментировать canonical -->
+  <!-- <link rel="canonical" href="https://drovabrikety.ru/" /> -->
+  <meta property="og:url" content="https://rolanix.github.io/drovabrikety.github.io/" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:image" content="https://rolanix.github.io/drovabrikety.github.io/assets/img/og-preview.jpg" />
   <link rel="icon" type="image/png" href="assets/img/brand-logo.png" />
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
@@ -475,6 +479,9 @@
             <a href="tel:+79219097989" class="btn btn--primary">Уточнить условия: 909-79-89</a>
           </div>
         </div>
+        <p class="catalog-disclaimer reveal">
+          Цены носят информационный характер и не являются публичной офертой (ст. 437 ГК РФ). Наличие позиций на складе и условия акции «Скидка 5%» уточняйте при заказе.
+        </p>
       </div>
     </section>
 
@@ -908,9 +915,9 @@
                   <rect x="-46" y="-15" width="92" height="30" rx="8" fill="#231e19" stroke="rgba(255,255,255,0.14)"/>
                   <text x="0" y="4" text-anchor="middle" fill="#b7afa4" font-size="11" font-weight="600" font-family="Manrope, sans-serif">АЗС Роснефть</text>
                 </g>
-                <g transform="translate(330, 96)">
-                  <rect x="-56" y="-15" width="112" height="30" rx="8" fill="#231e19" stroke="rgba(255,255,255,0.14)"/>
-                  <text x="0" y="4" text-anchor="middle" fill="#b7afa4" font-size="11" font-weight="600" font-family="Manrope, sans-serif">Koleso145 (д. 15)</text>
+                <g transform="translate(342, 96)">
+                  <rect x="-68" y="-15" width="136" height="30" rx="8" fill="#231e19" stroke="rgba(255,255,255,0.14)"/>
+                  <text x="0" y="4" text-anchor="middle" fill="#b7afa4" font-size="11" font-weight="600" font-family="Manrope, sans-serif">Шины Koleso145 (д. 15)</text>
                 </g>
                 <g transform="translate(335, 290)">
                   <rect x="-46" y="-15" width="92" height="30" rx="8" fill="#231e19" stroke="rgba(255,255,255,0.14)"/>
@@ -958,9 +965,12 @@
       <div class="footer__brand">
         <strong>Дрова&amp;Брикеты</strong>
         <span>Сухие берёзовые дрова в сетках и топливные брикеты RUF • Массив Скотное, Шоссейная ул., 9</span>
+        <!-- При публикации на основном домене добавить: ИП / ООО ..., ИНН ..., ОГРНИП ... -->
+        <span class="footer__offer">Информация на сайте не является публичной офертой (ст. 437 ГК РФ).</span>
       </div>
       <div class="footer__links">
         <button type="button" class="footer__policy-btn" id="openPolicyBtn">Политика конфиденциальности</button>
+        <button type="button" class="footer__policy-btn" id="openCookieBtn">Настройки cookie</button>
         <a href="tel:+79219097989">+7 (921) 909-79-89</a>
         <a href="mailto:9097989@mail.ru">9097989@mail.ru</a>
       </div>
@@ -995,13 +1005,27 @@
         <button type="button" class="modal__close" id="policyClose" aria-label="Закрыть">&times;</button>
       </div>
       <div class="modal__body">
-        <p>Настоящая политика составлена в соответствии с Федеральным законом № 152-ФЗ «О персональных данных» и действует в отношении информации, которую посетитель сайта <strong>drovabrikety.ru</strong> («Дрова&amp;Брикеты») может передать при оформлении заказа или обращении через мессенджеры, электронную почту или по телефону.</p>
-        <p><strong>Оператор:</strong> «Дрова&amp;Брикеты» (фактический адрес склада: Ленинградская область, Всеволожский район, массив Скотное, Шоссейная улица, 9).</p>
-        <p><strong>Цель обработки:</strong> согласование объёма, стоимости самовывоза или доставки дров и топливных брикетов, обратная связь по запросу клиента.</p>
-        <p><strong>Контакты для обращений:</strong> электронная почта <a href="mailto:9097989@mail.ru">9097989@mail.ru</a>, телефон <a href="tel:+79219097989">+7 (921) 909-79-89</a>.</p>
+        <p><strong>1. Общие положения.</strong> Настоящая политика обработки персональных данных составлена в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и действует для сайта <strong>drovabrikety.ru</strong> («Дрова&amp;Брикеты»).</p>
+        <p><strong>2. Сведения об операторе.</strong> «Дрова&amp;Брикеты» — <span class="policy-slot">[при переносе на основной домен вписываются точные реквизиты: ИП / ООО, ИНН, ОГРНИП / ОГРН]</span>. Фактический адрес склада: Ленинградская область, Всеволожский район, Агалатовское сельское поселение, массив Скотное, Шоссейная улица, 9.</p>
+        <p><strong>3. Какие данные обрабатываются.</strong> Сайт не содержит веб-форм сбора телефонов, паспортных или платёжных данных на собственном сервере — калькулятор объёма и веса работает локально в браузере. Имя, номер телефона или адрес доставки пользователь передаёт по собственной инициативе при звонке, письме на электронную почту или переходе в мессенджеры WhatsApp / Telegram. При наличии отдельного согласия в cookie-баннере могут обрабатываться технические обезличенные данные посещения (cookie, IP-адрес, параметры устройства) средствами веб-аналитики (Яндекс Метрика).</p>
+        <p><strong>4. Цели и основания обработки.</strong> Подбор ассортимента, расчёт стоимости и согласование самовывоза или доставки дров и топливных брикетов; обратная связь и исполнение заявок клиентов; улучшение работы сайта (только после явного согласия на cookie).</p>
+        <p><strong>5. Хранение и локализация.</strong> При размещении сайта на хостинге на территории РФ базы данных и файлы сайта хранятся в России (ч. 5 ст. 18 № 152-ФЗ). Внешняя передача персональных данных через формы на сайте отсутствует. Обработка технических данных веб-аналитики прекращается по отзыву согласия или через настройки cookie.</p>
+        <p><strong>6. Права пользователя и контакты.</strong> Вы вправе запросить уточнение, блокирование или удаление данных либо отозвать согласие на обработку, написав на <a href="mailto:9097989@mail.ru">9097989@mail.ru</a> или позвонив по телефону <a href="tel:+79219097989">+7 (921) 909-79-89</a>.</p>
       </div>
     </div>
   </div>
+
+  <!-- Cookie Consent Banner -->
+  <aside class="cookie-banner" id="cookieBanner" role="region" aria-label="Уведомление о cookie" hidden>
+    <p class="cookie-banner__text">
+      Мы используем cookie только после вашего согласия — для аналитики посещаемости (Яндекс&nbsp;Метрика). Калькулятор заказа не отправляет данные на сервер.
+      <button type="button" class="cookie-banner__link" id="cookiePolicyBtn">Политика 152-ФЗ</button>
+    </p>
+    <div class="cookie-banner__actions">
+      <button type="button" class="btn btn--primary btn--xs" id="cookieAcceptBtn">Принять</button>
+      <button type="button" class="btn btn--glass btn--xs" id="cookieDeclineBtn">Отклонить</button>
+    </div>
+  </aside>
 
   <script src="js/main.js"></script>
 </body>

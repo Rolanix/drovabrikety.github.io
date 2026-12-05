@@ -138,6 +138,12 @@ input {
   border-radius: 14px;
 }
 
+.btn--xs {
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  border-radius: 10px;
+}
+
 .btn--full {
   width: 100%;
 }
@@ -1724,7 +1730,22 @@ input {
 }
 
 .footer__brand span {
+  display: block;
   font-size: 0.82rem;
+}
+
+.footer__offer {
+  margin-top: 4px;
+  font-size: 0.76rem;
+  color: rgba(244, 241, 236, 0.56);
+}
+
+.catalog-disclaimer {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-dark-muted);
+  text-align: center;
 }
 
 .footer__links {
@@ -1858,7 +1879,10 @@ input {
 .modal__dialog {
   position: relative;
   z-index: 2;
-  width: min(100%, 580px);
+  width: min(100%, 620px);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
   background: var(--bg-white);
   color: var(--text-dark);
   border-radius: var(--radius-lg);
@@ -1887,6 +1911,11 @@ input {
   color: var(--text-dark-muted);
 }
 
+.modal__body {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
 .modal__body p {
   margin: 0 0 12px;
   font-size: 0.9rem;
@@ -1896,6 +1925,64 @@ input {
 .modal__body a {
   color: var(--amber);
   font-weight: 700;
+}
+
+.policy-slot {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(212, 116, 39, 0.12);
+  color: #8f470c;
+  font-weight: 600;
+}
+
+/* Cookie Consent Banner */
+.cookie-banner {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: min(390px, calc(100vw - 40px));
+  z-index: 150;
+  background: rgba(23, 19, 16, 0.96);
+  backdrop-filter: blur(12px);
+  color: var(--text-light);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-dark);
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+.cookie-banner__text {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--text-light-muted);
+}
+
+.cookie-banner__link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 4px;
+  color: var(--amber-bright);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cookie-banner__link:hover {
+  color: #fff;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* Reveal animation */
@@ -1963,6 +2050,12 @@ input {
   }
   .mobile-bar {
     display: flex;
+  }
+  .cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 72px;
+    width: auto;
   }
   .header__phone-wrap,
   .header__messengers {

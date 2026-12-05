@@ -80,8 +80,13 @@
     lightboxClose: document.getElementById('lightboxClose'),
     policyModal: document.getElementById('policyModal'),
     openPolicyBtn: document.getElementById('openPolicyBtn'),
+    openCookieBtn: document.getElementById('openCookieBtn'),
     policyClose: document.getElementById('policyClose'),
-    policyBackdrop: document.getElementById('policyBackdrop')
+    policyBackdrop: document.getElementById('policyBackdrop'),
+    cookieBanner: document.getElementById('cookieBanner'),
+    cookieAcceptBtn: document.getElementById('cookieAcceptBtn'),
+    cookieDeclineBtn: document.getElementById('cookieDeclineBtn'),
+    cookiePolicyBtn: document.getElementById('cookiePolicyBtn')
   };
 
   const formatRub = (n) => `${n.toLocaleString('ru-RU')} ₽`;
@@ -412,7 +417,82 @@
     revealItems.forEach((el) => el.classList.add('is-visible'));
   }
 
+  // Cookie Consent & Conditional Analytics (152-FZ)
+  const COOKIE_KEY = 'db_cookie_consent';
+  const METRIKA_ID = null; // Указать номер счётчика Яндекс Метрики после переноса на основной домен
+  let analyticsInitialized = false;
+
+  function initAnalytics() {
+    if (analyticsInitialized || !METRIKA_ID) return;
+    analyticsInitialized = true;
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      for (let j = 0; j < document.scripts.length; j += 1) {
+        if (document.scripts[j].src === r) return;
+      }
+      k = e.createElement(t);
+      a = e.getElementsByTagName(t)[0];
+      k.async = 1;
+      k.src = r;
+      a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    window.ym(METRIKA_ID, 'init', {
+      clickmap: true,
+      trackLinks: true,
+      accurateTrackBounce: true,
+      webvisor: true
+    });
+  }
+
+  function readConsent() {
+    try {
+      return window.localStorage.getItem(COOKIE_KEY);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveConsent(value) {
+    try {
+      window.localStorage.setItem(COOKIE_KEY, value);
+    } catch (_) {
+      // Игнорируем ограничения приватного режима браузера
+    }
+    if (els.cookieBanner) els.cookieBanner.hidden = true;
+    if (value === 'accepted') initAnalytics();
+  }
+
+  function initCookieBanner() {
+    if (!els.cookieBanner) return;
+    const saved = readConsent();
+    if (saved === 'accepted') {
+      els.cookieBanner.hidden = true;
+      initAnalytics();
+    } else if (saved === 'declined') {
+      els.cookieBanner.hidden = true;
+    } else {
+      els.cookieBanner.hidden = false;
+    }
+
+    if (els.cookieAcceptBtn) {
+      els.cookieAcceptBtn.addEventListener('click', () => saveConsent('accepted'));
+    }
+    if (els.cookieDeclineBtn) {
+      els.cookieDeclineBtn.addEventListener('click', () => saveConsent('declined'));
+    }
+    if (els.cookiePolicyBtn) {
+      els.cookiePolicyBtn.addEventListener('click', () => togglePolicy(true));
+    }
+    if (els.openCookieBtn) {
+      els.openCookieBtn.addEventListener('click', () => {
+        els.cookieBanner.hidden = false;
+      });
+    }
+  }
+
   // Initial render
+  initCookieBanner();
   renderCalcRows();
   updateSummary();
 })();
